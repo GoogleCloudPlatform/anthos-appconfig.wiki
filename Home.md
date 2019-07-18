@@ -21,7 +21,7 @@ which leverages the k8s controller framework.
 
 ## High Level Diagram
 
-[/images/global/ApplicationConfigTemplate.png|ApplicatinConfigTemplate High Level View]]
+[[/images/global/ApplicationConfigTemplate.png|ApplicatinConfigTemplate High Level View]]
 
 ### Source Code Headers
 
