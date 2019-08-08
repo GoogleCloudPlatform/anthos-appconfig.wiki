@@ -1,48 +1,18 @@
-Welcome to the anthos-appconfig wiki!
+# Anthos Application Configuration
 
+This project is intended to simplify the management of microservices on top of the Google Anthos platform. This is implemented using a single Kubernetes CRD (Custom Resource Definition) that provides high-level configuration options.
 
-# Anthos Application Configuration - Custom Resource Definition/Controller
+## Target Audience
 
-This project is about application configuration for deployment.
-It focuses on two different user personas:
- 
-* the developer team 
-* the platform team
+This CRD was built with a multi-team organizational structure in mind:
 
-The Platform team approves an Application Configuration CRD and accompanying
- webhooks (mutation/validation) admission controllers which all together 
- set up the application operation environment definition.   
- 
-The CRD builds the guardrails and allows integration with other pods and services.
-In our proposed environments, the guardrails include “least privileged” 
-for namespace both Network ACL and RBAC.  CRD and webhooks are built 
-using kubebuilder v2 (v2.0.0-alpha 4) (https://github.com/kubernetes-sigs/kubebuilder)
-which leverages the k8s controller framework.
+* The developer team 
+* The platform team
 
+The Platform team would have the permissions necessary to make changes to the app config CRD which would then enforce policies related to service authentication and authorization, secret injection, egress policies, required labels, etc. The app config improves the security of the entire system by easily allowing for privilege policies to be put into place.
+
+This allows the developer team to separately deploy their applications (i.e. Kubernetes Deployments) that operate within the guardrails dictated by the Platform team.  
 
 ## High Level Diagram
 
 [[/images/global/ApplicationConfigTemplate.png|ApplicatinConfigTemplate High Level View]]
-
-### Source Code Headers
-
-Every file containing source code must include copyright and license
-information. This includes any JS/CSS files that you might be serving out to
-browsers. (This is to help well-intentioned people avoid accidental copying that
-doesn't comply with the license.)
-
-Apache header:
-
-    Copyright 2019 Google LLC
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-        https://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
