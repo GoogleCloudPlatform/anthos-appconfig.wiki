@@ -1,6 +1,6 @@
 # Future Requests
 
-# v0.4.0
+# v0.4.0 (Working...)
 
 ## k8s
 * Service Account
@@ -11,13 +11,12 @@
 * gcp plugin support (Service Account & Keys via Roleset)
 * Secrets Injection (GCP)
 
-
-
 ## Gatekeeper
 * Unique App Config 
 * Required Labels (app/version)
+* Validate Service Account
 
-# v0.3.0
+# v0.3.0 (Working...)
 
 ## k8s
 * Secrets Injection (GCP)
@@ -26,4 +25,12 @@
 ## istio
 * White List (Service & Allowed Clients)
 ** same or different namespaces 
-* 
+* Authentication
+** JWT
+*** Google 
+*** Firebase
+* Egress
+** Service Entry
+*** https
+*** kafka
+
