@@ -1,6 +1,6 @@
 # Anthos Application Configuration
 
-This project is intended to simplify the management of microservices on top of the Google Anthos platform. This is implemented using a single Kubernetes CRD (Custom Resource Definition) that provides high-level configuration options. The associated controller translates these high level policies into low-level istio resources, actively watching and correcting for configuration drift.
+This project is intended to simplify the management of microservices on top of the Google Anthos platform. This is implemented using a single Kubernetes CRD (Custom Resource Definition) that provides high-level configuration options. The associated controller translates these high level policies into low-level kubernetes/istio resources, actively watching and correcting for configuration drift.
 
 ## Target Audience
 
