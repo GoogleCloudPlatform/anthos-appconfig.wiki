@@ -1,5 +1,3 @@
-# Use Cases
-
 ## Client-Service Access Control
 
 Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules.
