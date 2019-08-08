@@ -11,7 +11,7 @@ This CRD was built with a multi-team organizational structure in mind:
 
 The platform team would have the permissions necessary to make changes to the app config CRD (typically applied via Anthos Config Management). This allows for centralized management of policies related to service authentication and authorization, secret injection, egress policies, required labels, etc. This allows the platform team to improve the security of the entire system by promoting a system focused on least-privilege interactions.
 
-This allows the developer team to independently deploy their applications that operate within the guardrails dictated by the Platform team.
+This allows the developer team to independently deploy their applications that operate within the guardrails dictated by the platform team.
 
 ## High Level Diagram
 
