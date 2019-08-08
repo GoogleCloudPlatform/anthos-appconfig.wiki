@@ -9,7 +9,7 @@ This CRD was built with a multi-team organizational structure in mind:
 * The developer team 
 * The platform team
 
-The Platform team would have the permissions necessary to make changes to the app config CRD which would then enforce policies related to service authentication and authorization, secret injection, egress policies, required labels, etc. The app config improves the security of the entire system by easily allowing for privilege policies to be put into place.
+The platform team would have the permissions necessary to make changes to the app config CRD. This allows for centralized management of policies related to service authentication and authorization, secret injection, egress policies, required labels, etc. This allows the platform team to improve the security of the entire system by promoting a system focused on least-privilege interactions.
 
 This allows the developer team to separately deploy their applications (i.e. Kubernetes Deployments) that operate within the guardrails dictated by the Platform team.  
 
