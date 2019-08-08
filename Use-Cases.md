@@ -1,6 +1,6 @@
 ## Client-Service Access Control
 
-Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules.
+Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules when istio is enabled and is controlled by kubernetes network policies otherwise.
 
 ### Example
 
@@ -21,6 +21,8 @@ Field `.auth.jwt` can be used to configure JWT ingress authentication. This func
 
 ### Firebase
 
+Validates JWTs signed by firebase for a given project.
+
 ```yaml
 spec:
   auth:
@@ -32,6 +34,8 @@ spec:
 ```
 
 ### Google
+
+Validates JWTs signed by Google.
 
 ```yaml
 spec:
