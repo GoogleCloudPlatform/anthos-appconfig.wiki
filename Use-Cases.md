@@ -55,11 +55,12 @@ The following types are currently supported (to-be configurable):
 | https | 443            |
 | kafka | 9092,8082,2181 |
 
-```
+```yaml
 spec:
   allowedEgress:
   - type: "http"
     hosts:
     - "api.github.com"
     - "*.googleapis.com"
+...
 ```
