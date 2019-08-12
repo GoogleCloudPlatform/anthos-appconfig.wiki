@@ -60,9 +60,9 @@ The following types are currently supported (to-be configurable):
 ```yaml
 spec:
   allowedEgress:
-  - type: "http"
+  - type: http
     hosts:
-    - "api.github.com"
+    - api.github.com
     - "*.googleapis.com"
 ...
 ```
