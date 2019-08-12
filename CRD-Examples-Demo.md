@@ -64,5 +64,5 @@ User setup of the tests.  **IMPORTANT**
 In order to simulate, the app team being responsible for deployments using whatever tools and process, the deployments of the apps are done using kubectl and the use case apps are in the folder use-cases/${use case namespace}/deploy-apps.yaml (you can do this before looking at each use case)
 
 
-## Use Cases
+## Use Cases Detail
 

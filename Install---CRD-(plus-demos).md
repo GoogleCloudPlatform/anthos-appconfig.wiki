@@ -21,6 +21,17 @@
 ||RELEASE_NAME|Application Config CRD Release|v0.4.0|
 
 
+<Bold>Make sure you enable billing in your project</Bold>
+
+### Enable Services
+
+gcloud services enable compute.googleapis.com --project "$PROJECT_NAME" --quiet
+gcloud services enable container.googleapis.com  --project "$PROJECT_NAME" --quiet
+gcloud services enable sourcerepo.googleapis.com --project "$PROJECT_NAME" --quiet
+gcloud services enable monitoring.googleapis.com --project "$PROJECT_NAME" --quiet
+gcloud services enable logging.googleapis.com --project "$PROJECT_NAME" --quiet
+gcloud services enable pubsub.googleapis.com --project "$PROJECT_NAME" --quiet
+
 ### Create Cluster Notes
 * Managed Istio (make sure )
 
@@ -68,6 +79,7 @@ gcloud beta container --project "${PROJECT_NAME}" \
 
 * Regional should use region or location
 * If private make sure you have enabled and allowed your IP to the cluster via "master-authorized-networks"
+* If you are using cloud source repositories and private, need a NAT
 
 ```bash
 
@@ -85,7 +97,7 @@ kubectl create clusterrolebinding cluster-admin-binding \
 
 ```
 
-#### GKE On Prem
+#### GKE On Prem (skip still in Testing)
 
 ```bash
 cp <user-cluster-kubeconfig> crd-kubeconfig
@@ -98,9 +110,13 @@ TBD
 
 ```bash
 curl -Lo crd-setup-helper.sh \
-https://storage.googleapis.com/anthos-appconfig_public/install/${RELEASE}/scripts/crd-setup-helper.sh
+https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE_NAME}/crd-setup-helper.sh
 
 ```
+
+* Provide istio version (we are using 1.1.x the latest to default)
+* Mac Only 
+  - Might not have checksum util (answer y), sha256sum command not found; skip checksum validation? (y/N)y
 
 ### Create repo for ACM
 
@@ -140,10 +156,37 @@ kubectl logs -n config-management-system \
 
 ```
 
+```bash
+config-management-crds: config-management-crds(status): 8
+OK
+config-management-operator: config-management-operator(status): 1
+OK
+
+COMPONENT     LAST_UPDATE           TOKEN
+source        -                     fe08a6725ceeaa7ac27968220e5b550a25dd173e
+git_importer  2019-08-12T19:05:55Z  fe08a6725ceeaa7ac27968220e5b550a25dd173e
+git_syncer    2019-08-12T19:05:57Z  fe08a6725ceeaa7ac27968220e5b550a25dd173e
+```
+
 
 https://cloud.google.com/anthos-config-management/docs/how-to/installing#configuring-config-management-operator
 
 Verify ACM Operator - https://cloud.google.com/anthos-config-management/docs/how-to/installing#verify
 
 
+```bash
+kubectl get ns
+
+```
+
+```bash
+NAME                       STATUS   AGE
+appconfigmgrv2-system      Active   49s
+config-management-system   Active   16m
+default                    Active   23m
+gatekeeper-system          Active   15m
+istio-system               Active   15m
+kube-public                Active   23m
+kube-system                Active   23m
+```
 Congratulations you can now use that.  We have some demos to illustrate the ability.  see Install Use Cases
