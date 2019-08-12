@@ -42,8 +42,8 @@ gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  --machine-t
 
 ```bash
 PARM_SUBS=''
-PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=bug-137780937-opa-labels"
-PARM_SUBS="${PARM_SUBS},_STEPS_X=CLUSTER1"
+PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=master"
+#PARM_SUBS="${PARM_SUBS},_STEPS_X=CLUSTER1"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=SHA_MANUAL_RELEASE"
 PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.3.1"
 #PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=$(git rev-parse --verify HEAD)"
@@ -77,12 +77,27 @@ https://pantheon.corp.google.com/storage/browser/anthos-appconfig_build_reports/
 
 * Folders
   - Build/(success or fail)/date-sha1
+  
+## Source Code Headers
 
-* Testing -> use   CRD_SETUP_ISTIO_PREINSTALL_DIR="${ARGS[0]}"
+Every file containing source code must include copyright and license
+information. This includes any JS/CSS files that you might be serving out to
+browsers. (This is to help well-intentioned people avoid accidental copying that
+doesn't comply with the license.)
 
-gsutil cp /Users/joseret/go112/src/github.com/GoogleCloudPlatform/anthos-appconfig/scripts/crd-setup-helper.sh  \
- gs://anthos-appconfig_public/install/scripts/crd-setup-helper.sh
+Apache header:
 
-gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
-   tests/setup/jobtemp  --project anthos-appconfig --async --machine-type=n1-highcpu-8  \
-   --substitutions="${PARM_SUBS}"
+    Copyright 2019 Google LLC
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        https://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
