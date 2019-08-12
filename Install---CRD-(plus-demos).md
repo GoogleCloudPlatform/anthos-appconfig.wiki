@@ -32,7 +32,7 @@
 
 #### Create Cluster Sample (private cluster of course)
 
-<details>
+<details>Click Me
 <p>
 
 ```bash
@@ -62,3 +62,88 @@ gcloud beta container --project "${PROJECT_NAME}" \
 
 ```
 </details>
+
+
+### Enable kubectl access
+
+* Regional should use region or location
+* If private make sure you have enabled and allowed your IP to the cluster via "master-authorized-networks"
+
+```bash
+
+
+gcloud container clusters get-credentials --zone $ZONE $CLUSTER_NAME  --project $PROJECT_NAME
+
+gcloud container clusters update $CLUSTER_NAME \
+  --enable-master-authorized-networks \
+  --master-authorized-networks x.x.x.x/x --zone $ZONE --project $PROJECT_NAME
+
+
+kubectl create clusterrolebinding cluster-admin-binding \
+  --clusterrole cluster-admin \
+  --user $(gcloud config get-value core/account)
+
+```
+
+#### GKE On Prem
+
+```bash
+cp <user-cluster-kubeconfig> crd-kubeconfig
+export KUBECONFIG=crd-kubeconfig
+kubectl config rename-context cluster <tbd>
+```
+TBD
+
+### Install CRD Setup Helper
+
+```bash
+curl -Lo crd-setup-helper.sh \
+https://storage.googleapis.com/anthos-appconfig_public/install/${RELEASE}/scripts/crd-setup-helper.sh
+
+```
+
+### Create repo for ACM
+
+- Need a compatible repo created and cloned in your environment 
+  + [GCP docs here](https://cloud.google.com/anthos-config-management/docs/how-to/installing#git-creds-secret)
+- Use the 
+
+### Deploy ACM Operator/Setup Repo for Cluster
+
+* If want a new repo created, add the -c option in from of the repo
+```bash
+bash crd-setup-helper.sh install
+bash crd-setup-helper.sh init-repo </path/to/repo>
+
+```
+
+* Optional create a Cloud Source Repository (if don't have your own repository)
+```bash
+bash crd-setup-helper.sh init-repo -c </path/to/repo>
+```
+
+* Complete Setup (SSH Keys)
+
+Follow instructions of some environment specifics
+ 
+
+
+### Verify Operator
+
+```bash
+bash crd-setup-helper.sh status
+ 
+kubectl logs -n kube-system \
+  $(kubectl get pod -n kube-system --selector="k8s-app=config-management-operator" --output jsonpath='{.items[0].metadata.name}')
+kubectl logs -n config-management-system \
+  $(kubectl get pod -n config-management-system --selector="app=git-importer" --output jsonpath='{.items[0].metadata.name}')  --all-containers
+
+```
+
+
+https://cloud.google.com/anthos-config-management/docs/how-to/installing#configuring-config-management-operator
+
+Verify ACM Operator - https://cloud.google.com/anthos-config-management/docs/how-to/installing#verify
+
+
+Congratulations you can now use that.  We have some demos to illustrate the ability.  see Install Use Cases
