@@ -21,7 +21,7 @@ Field `.auth.jwt` can be used to configure JWT ingress authentication. This func
 
 ### Firebase
 
-Validates JWTs signed by firebase for a given project.
+Validates JWTs signed by firebase for a given project (required).
 
 ```yaml
 spec:
@@ -35,7 +35,7 @@ spec:
 
 ### Google
 
-Validates JWTs signed by Google.
+Validates JWTs signed by Google (does not require a project id).
 
 ```yaml
 spec:
