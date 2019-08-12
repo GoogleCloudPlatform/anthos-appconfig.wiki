@@ -47,7 +47,7 @@ spec:
 
 ### Example Generated Resources
 
-#### Istio Policy
+#### Istio Policy (firebase)
 
 ```yaml
 apiVersion: authentication.istio.io/v1alpha1
