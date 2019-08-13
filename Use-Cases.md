@@ -70,9 +70,9 @@ spec:
   match: destination.labels["app"] == "orders-api"
 ```
 
-# 2. JWT Auth
+# 2. JWT Authentication
 
-Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` types are supported:
+Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` JWT sources are supported:
 
 ### Firebase
 
