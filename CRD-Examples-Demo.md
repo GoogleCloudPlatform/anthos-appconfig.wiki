@@ -51,7 +51,6 @@ uc-secrets-vault-k8s        Active   17h
 ```bash
 export INGRESS_NO_ISTIO_HOST=$(kubectl -n devtest get service test-service-external -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
 export INGRESS_ISTIO_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-
 ```
 
 ## Running the tests
