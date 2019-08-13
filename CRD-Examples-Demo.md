@@ -82,7 +82,7 @@ In order to simulate, the app team being responsible for deployments using whate
 
 [Use Case - Allowed Services - istio + JWT](Use-Case---Istio---Allowed---JWT.md)
 
-[Use Case - Allowed Services - k8s + Secrets (GCP Service Account)]
+[Use Case - Allowed Services - k8s + Secrets (GCP Service Account)](Use-Case-k8s--Allowed-Network-Policy-Secrets-GCP.md)
 
 [Use Case - Allowed Services - istio +  + Secrets (GCP Service Account) + EGress (Service Entry)](Use-Case---Istio---Allowed---Egress---Secrets-GCP.md)
 
