@@ -20,7 +20,7 @@ PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BUILDER_VERSION=v2.0.1"
 PARM_SUBS="${PARM_SUBS},_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=BRANCH_VERSION"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.3.1"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.1"
 gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  \
    builder/appconfig-crd  --project anthos-appconfig --async \
    --substitutions="${PARM_SUBS}"
