@@ -122,7 +122,7 @@ spec:
 
 </details>
 
-# 2. JWT Authentication
+# 2. JWT Authentication (istio only)
 
 Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` JWT sources are supported:
 
@@ -177,7 +177,7 @@ spec:
 
 </details>
 
-# 3. Egress Restrictions
+# 3. Egress Restrictions (istio only)
 
 Field `.allowedEgress` can be used to control outbound connections that services can make. This functionality is provided by istio service entries.
 
@@ -228,7 +228,21 @@ spec:
 
 # 4. GCP Secret Injection
 
-The field `.auth.gcpAccess` can be used to inject GCP access tokens into containers. This is accomplished via a mutating webhook that adds init & sidecar containers to pods on creation.
+The field `.auth.gcpAccess` can be used to inject GCP access tokens into containers. This is accomplished via a mutating webhook that adds init & sidecar containers to pods on creation. Two mechanisms are supported: native kubernetes secrets and vault-issued secrets.
+
+### Kubernetes Secrets
+
+Native kubernetes secrets can be used to store secrets instead of vault.
+
+```yaml
+spec:
+  auth:
+    gcpAccess:
+      accessType: secret
+      secretInfo:
+        name: my-secret-name
+...
+```
 
 ### Vault
 
@@ -246,16 +260,3 @@ spec:
 ...
 ```
 
-### Kubernetes Secrets
-
-Native kubernetes secrets can be used to store secrets instead of vault.
-
-```yaml
-spec:
-  auth:
-    gcpAccess:
-      accessType: secret
-      secretInfo:
-        name: my-secret-name
-...
-```
