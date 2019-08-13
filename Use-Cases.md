@@ -1,4 +1,4 @@
-## Client-Service Access Control
+# 1. Client-Service Access Control
 
 Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules when istio is enabled and is controlled by kubernetes network policies otherwise.
 
@@ -15,13 +15,13 @@ spec:
     ...
 ```
 
-## JWT Auth
+# 2. JWT Auth
 
 Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` types are supported:
 
 ### Firebase
 
-Validates JWTs signed by firebase for a given project.
+Validates JWTs signed by firebase for a given project (required).
 
 ```yaml
 spec:
@@ -35,7 +35,7 @@ spec:
 
 ### Google
 
-Validates JWTs signed by Google.
+Validates JWTs signed by Google (does not require a project id).
 
 ```yaml
 spec:
@@ -45,7 +45,28 @@ spec:
 ...
 ```
 
-## Egress Restrictions
+### Example Generated Resources
+
+#### Istio Policy (firebase)
+
+```yaml
+apiVersion: authentication.istio.io/v1alpha1
+kind: Policy
+metadata:
+  ...
+spec:
+  origins:
+  - jwt:
+      issuer: https://securetoken.google.com/my-firebase-project
+      jwksUri: https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com
+  peers:
+  - mtls: {}
+  principalBinding: USE_ORIGIN
+  targets:
+  - name: tasks-api
+```
+
+# 3. Egress Restrictions
 
 Field `.allowedEgress` can be used to control outbound connections that services can make. This functionality is provided by istio service entries.
 
@@ -65,4 +86,27 @@ spec:
     - api.github.com
     - "*.googleapis.com"
 ...
+```
+
+### Example Generated Resources
+
+#### Istio ServiceEntry
+
+```yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: ServiceEntry
+metadata:
+  ...
+spec:
+  hosts:
+  - api.github.com
+  - "*.googleapis.com"
+  location: MESH_EXTERNAL
+  ports:
+  - number: 443
+    name: https
+    protocol: HTTPS
+  resolution: NONE
+  exportTo:
+  - "."
 ```
