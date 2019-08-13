@@ -24,7 +24,7 @@ Follow instructions complete setup as per crd-setup-helper.sh
 ### Vault
 
 
-Follow the instructions in the install (see prerequisite of having vault address and crednetials)
+Follow the instructions in the install (see prerequisite of having vault address and credentials
 
 
 ## Verify Namespaces   
@@ -75,6 +75,18 @@ In order to simulate, the app team being responsible for deployments using whate
 
 
 ## Use Cases Detail
+
+[Use Case - Allowed Services - k8s)](Use-Case---k8s---Allowed-Network-Policy.md)
+[Use Case - Allowed Services - istio](Use-Case---istio---Allowed-Mixer.md)
+[Use Case - Allowed Services - istio + JWT](Use-Case---Istio---Allowed---JWT.md)
+[Use Case - Allowed Services - k8s + Secrets (GCP Service Account)]
+[Use Case - Allowed Services - istio +  + Secrets (GCP Service Account) + EGress (Service Entry)](Use-Case---Istio---Allowed---Egress---Secrets-GCP.md)
+[Use Case - Firebase - JWT](Use-Case---Firebase---JWT.md)
+[Use Case - Allowed Services & Secrets (GCP Service Account - k8s plugin - Vault)](Use-Case---k8s---Allowed-Network-Policy-Vault-Secrets-GCP.md)
+
+
+
+
 
 
 

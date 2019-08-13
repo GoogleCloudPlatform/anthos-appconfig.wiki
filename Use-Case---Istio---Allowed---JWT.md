@@ -15,8 +15,7 @@ gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cas
 
 
 You will need a GCP key.json, and change the command line as required in the <>, 
-KEY_PATH=$(pwd)/${REPO_NAME}/keys
-(and keys would be based on appconfigcrd-demo)
+KEY_PATH=<directory where key lives with name key.json>
 
 |Allowed Services View|
 |:--|

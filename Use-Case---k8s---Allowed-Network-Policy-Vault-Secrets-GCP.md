@@ -16,12 +16,14 @@ gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cas
 curl "http://${INGRESS_NO_ISTIO_HOST}/testcallseq?call1=http://app-secrets-vault-k8s-appconfigv2-service-sm-2.uc-secrets-vault-k8s/testcallseq"
                                                                app-secrets-vault-k8s-appconfigv2-service-sm-2.uc-secrets-vault-k8s/testcallseq
 
-Dev Service -> All
-Svc 1 -> Svc 4, Pubsub
-Svc 2 -> Svc 1, Svc 4
-Svc 3 -> No One
-Svc 4 -> Svc 2, Svc 3
-External Access via NAT (open)
+|Allowed Services View|
+|:--|
+|Dev Service -> All|
+|Svc 1 -> Svc 4, Pubsub|
+|Svc 2 -> Svc 1, Svc 4|
+|Svc 3 -> No One|
+|Svc 4 -> Svc 2, Svc 3|
+|External Access via NAT (open)|
 
 
 ### Svc 2 -> Svc 1 -> Outbound (Should Work)
