@@ -1,6 +1,8 @@
 # CRD Examples-Demo
 
 
+| Source code for these examples lives in public docker contaienr, if there is any need the examples will be inluded|
+|:--|
 ## Prerequisite (Vault)
 
 + Need to have vault setup and access
@@ -76,7 +78,7 @@ In order to simulate, the app team being responsible for deployments using whate
 
 ## Use Cases Detail
 
-[Use Case - Allowed Services - k8s)](Use-Case---k8s---Allowed-Network-Policy.md)
+[Use Case - Allowed Services - k8s](Use-Case---k8s---Allowed-Network-Policy.md)
 
 [Use Case - Allowed Services - istio](Use-Case---istio---Allowed-Mixer.md)
 
