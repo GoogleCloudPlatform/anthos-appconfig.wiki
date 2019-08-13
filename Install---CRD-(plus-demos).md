@@ -111,6 +111,10 @@ TBD
 ```bash
 curl -Lo crd-setup-helper.sh \
 https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE_NAME}/crd-setup-helper.sh
+curl -Lo vault-setup-helper-vault-gcp-sa.sh \
+https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE_NAME}/vault-setup-helper-vault-gcp-sa.sh
+curl -Lo uc-secrets-vault-k8s-vault-roles-policy.sh \
+https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE_NAME}/uc-secrets-vault-k8s-vault-roles-policy.sh
 
 ```
 
@@ -189,4 +193,6 @@ istio-system               Active   15m
 kube-public                Active   23m
 kube-system                Active   23m
 ```
-Congratulations you can now use that.  We have some demos to illustrate the ability.  see Install Use Cases
+Congratulations you can now use that.  We have some demos to illustrate the ability. 
+ 
+see [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)

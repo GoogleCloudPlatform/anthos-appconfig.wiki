@@ -15,6 +15,8 @@ Follow instructions complete setup as per crd-setup-helper.sh
 * Pubsub
 * Vault
 
+Follow the instructions
+
 
 ## Verify Namespaces   
 ```bash
@@ -65,4 +67,6 @@ In order to simulate, the app team being responsible for deployments using whate
 
 
 ## Use Cases Detail
+
+
 
