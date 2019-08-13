@@ -9,16 +9,17 @@
 
 ## Setup Environment
 
-* define environment variables used by the installer script(s)
-* [x] only if using scripts to create the cluster and environment
++ define environment variables used by the installer script(s)
+  - [x] only if using scripts to create the cluster and environment
+  - [r] only if using scripts to create the cluster and environment
 
-|Cluster|Environment Variable|Description|Sample Value|
+|Use|Environment Variable|Description|Sample Value|
 |:----|:---|:---|:---|
-|PROJECT_NAME|GCP Project Name|my-project-name|
+|r|PROJECT_NAME|GCP Project Name|my-project-name|
 |x|ZONE|Zone for Cluster|us-central1-a|
 |x|REGION|Region for Cluster (and NAT if needed)|us-central1-a|
 |x|CLUSTER_NAME|Cluster Name|my-cluster|
-||RELEASE_NAME|Application Config CRD Release|v0.4.0|
+|r|RELEASE_NAME|Application Config CRD Release|v0.4.0|
 
 
 <Bold>Make sure you enable billing in your project</Bold>
