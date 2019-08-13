@@ -1,3 +1,5 @@
+The app config custom resource expands high level configuration options into multiple sub-resources (often istio resources).
+
 # 1. Client-Service Access Control
 
 Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules when istio is enabled and is controlled by kubernetes network policies otherwise.
