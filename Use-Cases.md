@@ -232,7 +232,7 @@ The field `.auth.gcpAccess` can be used to inject GCP access tokens into contain
 
 ### Kubernetes Secrets
 
-Native kubernetes secrets can be used to store secrets instead of vault.
+Native kubernetes secrets can be used to store access tokens instead of vault. 
 
 ```yaml
 spec:
@@ -240,8 +240,21 @@ spec:
     gcpAccess:
       accessType: secret
       secretInfo:
-        name: my-secret-name
+        name: my-secret-name # This secret must exist in appconfigmgrv2-system namespace.
 ...
+```
+
+In this case, an admin would upload a service account `key.json` file as a kubernetes secret to the `appconfigmgrv2-system` namespace and point to it via the `.secretInfo.name` field (above). This secret is then copied into the app config namespace by the controller and injected into pods in that namespace.
+
+```yaml
+apiVersion: v1
+kind: Secret
+type: Opaque
+data:
+  key.json: ...
+metadata:
+  name: my-secret-name
+  namespace: appconfigmgrv2-system
 ```
 
 ### Vault
