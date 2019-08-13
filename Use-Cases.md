@@ -19,6 +19,8 @@ spec:
 
 ### Example Generated Resources
 
+#### With Istio Enabled
+
 <details><summary>Istio Instance</summary>
 
 https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Instance
@@ -72,6 +74,33 @@ spec:
     instances:
     - myapp-allowed-istio-applabel
   match: destination.labels["app"] == "orders-api"
+```
+
+</details>
+
+#### Without Istio Enabled
+
+<details><summary>Kubernetes NetworkPolicy</summary>
+
+```yaml
+apiVersion: extensions/v1beta1
+kind: NetworkPolicy
+metadata:
+  ...
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: orders-app
+    - podSelector:
+        matchLabels:
+          app: orders-importer
+  podSelector:
+    matchLabels:
+      app: orders-api
+  policyTypes:
+  - Ingress
 ```
 
 </details>
