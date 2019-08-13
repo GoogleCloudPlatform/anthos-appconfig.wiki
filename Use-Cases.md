@@ -82,6 +82,8 @@ spec:
 
 <details><summary>Kubernetes NetworkPolicy</summary>
 
+https://kubernetes.io/docs/concepts/services-networking/network-policies/
+
 ```yaml
 apiVersion: extensions/v1beta1
 kind: NetworkPolicy
