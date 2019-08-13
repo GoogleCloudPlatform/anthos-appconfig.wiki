@@ -43,11 +43,11 @@ gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  --machine-t
 ```bash
 PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=master"
-#PARM_SUBS="${PARM_SUBS},_STEPS_X=CLUSTER1"
+PARM_SUBS="${PARM_SUBS},_STEPS_X="
 PARM_SUBS="${PARM_SUBS},_REF_PATH=SHA_MANUAL_RELEASE"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.3.1"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.1"
 #PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=$(git rev-parse --verify HEAD)"
-PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=e9e56c53e5487d38d6d1fb7857f3cc7ce4b5f49a"
+PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=34adf837e2639a094e8b8b1914c950b3b8e47c39"
 gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
    tests/setup/jobtemp  --project anthos-appconfig --async  \
    --substitutions="${PARM_SUBS}"
