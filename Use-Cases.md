@@ -225,3 +225,23 @@ spec:
 ```
 
 </details>
+
+# 4. GCP Secret Management
+
+The field `.auth.gcpAccess` can be used to inject GCP access tokens into containers. This is accomplished via a mutating webhook that adds init & sidecar containers to pods on creation.
+
+## Vault
+
+Vault can be configured to manage GCP access tokens.
+
+```yaml
+spec:
+  auth:
+    gcpAccess:
+      accessType: vault
+      vaultInfo:
+        serviceAccount: my-service-account
+        path: my-path
+        roleset: my-roleset
+...
+```
