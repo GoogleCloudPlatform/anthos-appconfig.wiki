@@ -259,7 +259,7 @@ metadata:
 
 ### Vault
 
-Vault can be configured to manage GCP access tokens.
+Vault can be configured to manage GCP access tokens:
 
 ```yaml
 spec:
@@ -273,3 +273,6 @@ spec:
 ...
 ```
 
+This is done by using a ConfigMap named `vault` (within the `appconfigmgrv2-system` namespace) to point to a separately managed vault server with the following fields defined: `vault-addr`, `vault-cluster`, `gcp-vault-path`.
+
+The vault server must also be setup with the [Kubernetes Auth Method](https://www.vaultproject.io/docs/auth/kubernetes.html).
