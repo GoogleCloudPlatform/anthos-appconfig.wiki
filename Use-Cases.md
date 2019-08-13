@@ -19,6 +19,8 @@ spec:
 
 #### Istio Instance
 
+https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Instance
+
 ```yaml
 apiVersion: config.istio.io/v1alpha2
 kind: instance
@@ -32,6 +34,8 @@ spec:
 ```
 
 #### Istio Handler
+
+https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Handler
 
 ```yaml
 apiVersion: config.istio.io/v1alpha2
@@ -50,6 +54,8 @@ spec:
 ```
 
 #### Istio Rule
+
+https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Rule
 
 ```yaml
 apiVersion: config.istio.io/v1alpha2
@@ -98,6 +104,8 @@ spec:
 
 #### Istio Policy (firebase)
 
+https://istio.io/docs/reference/config/istio.authentication.v1alpha1/#Policy
+
 ```yaml
 apiVersion: authentication.istio.io/v1alpha1
 kind: Policy
@@ -140,6 +148,8 @@ spec:
 ### Example Generated Resources
 
 #### Istio ServiceEntry
+
+https://istio.io/docs/reference/config/networking/v1alpha3/service-entry/
 
 ```yaml
 apiVersion: networking.istio.io/v1alpha3
