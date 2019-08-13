@@ -15,6 +15,55 @@ spec:
     ...
 ```
 
+### Example Generated Resources
+
+#### Istio Instance
+
+```yaml
+apiVersion: config.istio.io/v1alpha2
+kind: instance
+metadata:
+  name: myapp-allowed-istio-applabel
+  ...
+spec:
+  compiledTemplate: listentry
+  params:
+    value: source.namespace + "/" + source.labels["app"]
+```
+
+#### Istio Handler
+
+```yaml
+apiVersion: config.istio.io/v1alpha2
+kind: handler
+metadata:
+  name: myapp--orders-api
+  ...
+spec:
+  compiledAdapter: listchecker
+  params:
+    blacklist: false
+    cachingInterval: 10s
+    overrides:
+    - my-namespace/orders-app
+    - etl/orders-importer
+```
+
+#### Istio Rule
+
+```yaml
+apiVersion: config.istio.io/v1alpha2
+kind: rule
+metadata:
+  ...
+spec:
+  actions:
+  - handler: myapp--orders-api
+    instances:
+    - myapp-allowed-istio-applabel
+  match: destination.labels["app"] == "orders-api"
+```
+
 # 2. JWT Auth
 
 Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` types are supported:
