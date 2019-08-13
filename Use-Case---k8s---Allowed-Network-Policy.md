@@ -3,11 +3,11 @@
 * Namespace: uc-allowed-services-k8s
 
 Creates Network Policies
-```bash
+<pre>
 gsutil cat  \
   gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cases/uc-allowed-services-k8s/deploy-apps.yaml \
 | kubectl apply -f -
-```
+</pre>
 
 
 Dev Service -> All
