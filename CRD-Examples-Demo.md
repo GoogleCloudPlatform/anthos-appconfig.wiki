@@ -1,6 +1,11 @@
 # CRD Examples-Demo
 
 
+## Prerequisite (Vault)
+
++ Need to have vault setup and access
+  -- Use this for a way to get it done [Codelab - Vault on GKE](https://codelabs.developers.google.com/codelabs/vault-on-gke/index.html)
+
 ```bash
 bash crd-setup-helper.sh init-demos </path/to/repo>
 ```
@@ -12,10 +17,14 @@ Follow instructions complete setup as per crd-setup-helper.sh
 
 ## Sections
 
-* Pubsub
-* Vault
+### Pubsub
 
-Follow the instructions
+* Follow the instructions as part of the install
+
+### Vault
+
+
+Follow the instructions in the install (see prerequisite of having vault address and crednetials)
 
 
 ## Verify Namespaces   
