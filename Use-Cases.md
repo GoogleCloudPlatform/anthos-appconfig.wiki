@@ -245,3 +245,13 @@ spec:
         roleset: my-roleset
 ...
 ```
+
+```yaml
+spec:
+  auth:
+    gcpAccess:
+      accessType: secret
+      secretInfo:
+        name: my-secret-name
+...
+```
