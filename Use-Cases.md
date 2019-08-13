@@ -226,11 +226,11 @@ spec:
 
 </details>
 
-# 4. GCP Secret Management
+# 4. GCP Secret Injection
 
 The field `.auth.gcpAccess` can be used to inject GCP access tokens into containers. This is accomplished via a mutating webhook that adds init & sidecar containers to pods on creation.
 
-## Vault
+### Vault
 
 Vault can be configured to manage GCP access tokens.
 
@@ -245,6 +245,10 @@ spec:
         roleset: my-roleset
 ...
 ```
+
+### Kubernetes Secrets
+
+Native kubernetes secrets can be used to store secrets instead of vault.
 
 ```yaml
 spec:
