@@ -17,7 +17,7 @@ spec:
 
 ### Example Generated Resources
 
-#### Istio Instance
+<details><summary>Istio Instance</summary>
 
 https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Instance
 
@@ -33,7 +33,8 @@ spec:
     value: source.namespace + "/" + source.labels["app"]
 ```
 
-#### Istio Handler
+</details>
+<details><summary>Istio Handler</summary>
 
 https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Handler
 
@@ -53,7 +54,8 @@ spec:
     - etl/orders-importer
 ```
 
-#### Istio Rule
+</details>
+<details><summary>Istio Rule</summary>
 
 https://istio.io/docs/reference/config/policy-and-telemetry/istio.policy.v1beta1/#Rule
 
@@ -69,6 +71,8 @@ spec:
     - myapp-allowed-istio-applabel
   match: destination.labels["app"] == "orders-api"
 ```
+
+</details>
 
 # 2. JWT Authentication
 
@@ -102,7 +106,7 @@ spec:
 
 ### Example Generated Resources
 
-#### Istio Policy (firebase)
+<details><summary>Istio Policy (firebase)</summary>
 
 https://istio.io/docs/reference/config/istio.authentication.v1alpha1/#Policy
 
@@ -122,6 +126,8 @@ spec:
   targets:
   - name: tasks-api
 ```
+
+</details>
 
 # 3. Egress Restrictions
 
@@ -147,7 +153,7 @@ spec:
 
 ### Example Generated Resources
 
-#### Istio ServiceEntry
+<details><summary>Istio ServiceEntry</summary>
 
 https://istio.io/docs/reference/config/networking/v1alpha3/service-entry/
 
@@ -169,3 +175,5 @@ spec:
   exportTo:
   - "."
 ```
+
+</details>
