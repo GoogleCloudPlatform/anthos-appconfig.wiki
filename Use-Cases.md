@@ -259,7 +259,7 @@ metadata:
 
 ### Vault
 
-Vault can be configured to manage GCP access tokens:
+Vault can be configured to dynamically provision GCP access tokens.
 
 ```yaml
 spec:
