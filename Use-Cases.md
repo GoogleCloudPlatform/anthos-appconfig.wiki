@@ -2,7 +2,22 @@ The app config custom resource expands high level configuration options into mul
 
 # 1. Client-Service Access Control
 
-Field `.services[].allowedClients[].name` can be used to allow intra-cluster clients (Pods with matching `app` labels) to call a given service. This functionality is provided by istio mixer rules when istio is enabled and is controlled by kubernetes network policies otherwise.
+Client whitelisting can be done via the `.services[].allowedClients` field. Whitelisting controls which intra-cluster clients (Pods with matching `app` labels) can call a given service. This functionality is provided by istio mixer rules when istio is enabled and is controlled by kubernetes network policies otherwise.
+
+When istio is not enabled, a required deny-all NetworkPolicy must be applied separately:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+```
+
+This network policy denies all inbound traffic to all pods by default. Note that applying this to an existing cluster without allow-policies will most likely cause issues with existing application communication. Read more about network policies [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-ingress-traffic).
 
 ### Example
 
