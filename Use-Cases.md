@@ -394,4 +394,11 @@ vault write ${GCP_VAULT_PREFIX}/roleset/${VAULT_ROLE_NAME} \
     policies=${VAULT_ROLE_NAME} \
     ttl=3600
   ```
-  
+
+# 5. Service Account Injection
+
+The field `.services[].serviceAccount` can be used to assign a service account to pods on creation. The controller enforces service account assignment via a mutating webhook that acts at the pod level.
+
+### Workload Identity (GCP Access)
+
+Service account assignment along with configuring GCP [workload identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) can be used to give pods access to GCP resources. This is done by assigning `.services[].serviceAccount` the same service account referenced in the above GCP docs as `[KSA_NAME]`.
