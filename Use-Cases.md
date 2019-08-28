@@ -402,3 +402,79 @@ The field `.services[].serviceAccount` can be used to assign a service account t
 ### Workload Identity (GCP Access)
 
 Service account assignment along with configuring GCP [workload identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) can be used to give pods access to GCP resources. This is done by assigning `.services[].serviceAccount` the same service account referenced in the above GCP docs as `[KSA_NAME]`.
+
+#### Pubsub Example
+
+Example configuration for giving a pod access to publish on a GCP pubsub topic:
+
+```sh
+# Define the follow env variables:
+export GSA_NAME=my-google-service-account
+export K8S_NAMESPACE=my-namespace
+export KSA_NAME=my-k8s-service-account
+export PROJECT_ID=my-gcp-project
+export TOPIC=my-pubsub-topic
+export GSA_FULLNAME=${GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com
+
+gcloud pubsub topics create $TOPIC
+gcloud iam service-accounts create $GSA_NAME
+
+# Associate the service account with GCP workload identity.
+gcloud iam service-accounts add-iam-policy-binding \
+  --role roles/iam.workloadIdentityUser \
+  --member "serviceAccount:${PROJECT_ID}.svc.id.goog[${K8S_NAMESPACE}/${KSA_NAME}]" \
+  $GSA_FULLNAME
+
+# Allow service account to publish to our topic.
+gcloud beta pubsub topics add-iam-policy-binding $TOPIC \
+  --member="serviceAccount:${GSA_FULLNAME}" \
+  --role=roles/pubsub.publisher
+
+# Create corresponding service account in kubernetes.
+kubectl create serviceaccount \
+ --namespace $K8S_NAMESPACE \
+ $KSA_NAME
+
+# Connect GCP service account to k8s service account.
+kubectl annotate serviceaccount \
+  --namespace $K8S_NAMESPACE \
+  $KSA_NAME \
+  iam.gke.io/gcp-service-account=${GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com
+```
+
+Corresponding app config:
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+metadata:
+  name: my-app-config
+  namespace: my-namespace
+spec:
+  services:
+  - name: my-pubsub-app
+    serviceAccount: my-k8s-service-account
+    ...
+```
+
+Corresponding deployment:
+
+```yaml
+apiVersion: apps/v1beta1
+kind: Deployment
+metadata:
+  name: my-pubsub-deployment
+  namespace: my-namespace
+  labels:
+    app: my-pubsub-app
+    version: v1.0.0
+  annotations:
+    appconfigmgr.cft.dev/application: "workload-identity"
+spec:
+  template:
+    metadata:
+      labels:
+        app: my-pubsub-app
+        version: v1.0.0
+  ...
+```
