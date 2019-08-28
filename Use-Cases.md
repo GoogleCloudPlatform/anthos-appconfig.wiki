@@ -407,6 +407,8 @@ Service account assignment along with configuring GCP [workload identity](https:
 
 Example configuration for giving a pod access to publish on a GCP pubsub topic:
 
+NOTE: Make sure the GKE cluster was created with workload identity enabled (`--identity-namespace=[PROJECT_ID].svc.id.goog`).
+
 ```sh
 # Define the follow env variables:
 export GSA_NAME=my-google-service-account
