@@ -405,9 +405,17 @@ Service account assignment along with configuring GCP [workload identity](https:
 
 #### Pubsub Example
 
-Example configuration for giving a pod access to publish on a GCP pubsub topic:
+This example shows how an application running on GKE can be given access to a GCP pubsub topic.
 
-NOTE: Make sure the GKE cluster was created with workload identity enabled (`--identity-namespace=[PROJECT_ID].svc.id.goog`).
+Create a GKE cluster with workload identity enabled:
+
+```sh
+gcloud beta container clusters create $CLUSTER_NAME$ \
+  --cluster-version=1.12 \
+  --identity-namespace=${PROJECT_ID}.svc.id.goog
+```
+
+Create a pubsub topic and a corresponding service account that can publish to it:
 
 ```sh
 # Define the follow env variables:
