@@ -1,55 +1,43 @@
-# Install - CRD (plus demos)
+# Install - CRD
 
 ## Prerequisites
 
-* Anthos Subscription (to use Anthos Configuration Management - (ACM)[https://cloud.google.com/anthos-config-management/]
+* Anthos Subscription (to use Anthos Configuration Management - [ACM](https://cloud.google.com/anthos-config-management/)
 
 * GCP Project
-
 
 ## Setup Environment
 
 + define environment variables used by the installer script(s)
-  - [x] only if using scripts to create the cluster and environment
-  - [r] only if using scripts to create the cluster and environment
 
-|Use|Environment Variable|Description|Sample Value|
-|:----|:---|:---|:---|
-|r|PROJECT_NAME|GCP Project Name|my-project-name|
-|x|ZONE|Zone for Cluster|us-central1-a|
-|x|REGION|Region for Cluster (and NAT if needed)|us-central1-a|
-|x|CLUSTER_NAME|Cluster Name|my-cluster|
-|r|RELEASE_NAME|Application Config CRD Release|v0.4.0|
+|Environment Variable|Description|Sample Value|
+|:---|:---|:---|
+|PROJECT_NAME|GCP Project Name|my-project-name|
+|ZONE|Zone for Cluster|us-central1-a|
+|REGION|Region for Cluster |us-central1-a|
+|CLUSTER_NAME|Cluster Name|my-cluster|
+|AUTHORIZED_NETWORK|CIDR we are accessing the private master from|10.0.0.0/8|
+|RELEASE_NAME|Application Config CRD Release|v0.5.0|
 
 
 <Bold>Make sure you enable billing in your project</Bold>
 
 ### Enable Services
-
+```
 gcloud services enable compute.googleapis.com --project "$PROJECT_NAME" --quiet
 gcloud services enable container.googleapis.com  --project "$PROJECT_NAME" --quiet
 gcloud services enable sourcerepo.googleapis.com --project "$PROJECT_NAME" --quiet
 gcloud services enable monitoring.googleapis.com --project "$PROJECT_NAME" --quiet
 gcloud services enable logging.googleapis.com --project "$PROJECT_NAME" --quiet
 gcloud services enable pubsub.googleapis.com --project "$PROJECT_NAME" --quiet
-
-### Create Cluster Notes
-* Managed Istio (make sure )
-
-```bash
-  --addons <additional addons>, Istio --istio-config=auth=MTLS_STRICT
 ```
 
-
-
-#### Create Cluster Sample (private cluster of course)
-
-<details>Click Me
+#### Create Private Cluster 
 <p>
 
-```bash
-gcloud beta container --project "${PROJECT_NAME}" \
-  clusters create "${CLUSTER_NAME}" \
+```
+gcloud beta container clusters create "${CLUSTER_NAME}" \
+  --project "${PROJECT_NAME}" \
   --disk-size "500" \
   --disk-type "pd-standard" \
   --enable-autorepair \
@@ -70,46 +58,31 @@ gcloud beta container --project "${PROJECT_NAME}" \
   --num-nodes "3" \
   --network "projects/${PROJECT_NAME}/global/networks/default" \
   --subnetwork "projects/${PROJECT_NAME}/regions/${REGION}/subnetworks/default" \
-  --zone "${ZONE}"
-
+  --zone "${ZONE}" \
+  --addons Istio \
+  --istio-config=auth=MTLS_STRICT
 ```
 </details>
 
 
 ### Enable kubectl access
 
-* Regional should use region or location
 * If private make sure you have enabled and allowed your IP to the cluster via "master-authorized-networks"
-* If you are using cloud source repositories and private, need a NAT
 
-```bash
-
-
+```
 gcloud container clusters get-credentials --zone $ZONE $CLUSTER_NAME  --project $PROJECT_NAME
-
 gcloud container clusters update $CLUSTER_NAME \
   --enable-master-authorized-networks \
-  --master-authorized-networks x.x.x.x/x --zone $ZONE --project $PROJECT_NAME
-
-
+  --master-authorized-networks $AUTHORIZED_NETWORK --zone $ZONE --project $PROJECT_NAME
 kubectl create clusterrolebinding cluster-admin-binding \
   --clusterrole cluster-admin \
   --user $(gcloud config get-value core/account)
 
 ```
 
-#### GKE On Prem (skip still in Testing)
-
-```bash
-cp <user-cluster-kubeconfig> crd-kubeconfig
-export KUBECONFIG=crd-kubeconfig
-kubectl config rename-context cluster <tbd>
-```
-TBD
-
 ### Install CRD Setup Helper
 
-```bash
+```
 curl -Lo crd-setup-helper.sh \
 https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE_NAME}/crd-setup-helper.sh
 curl -Lo vault-setup-helper-vault-gcp-sa.sh \
@@ -123,45 +96,36 @@ https://storage.googleapis.com/anthos-appconfig_public/install/scripts/${RELEASE
 * Mac Only 
   - Might not have checksum util (answer y), sha256sum command not found; skip checksum validation? (y/N)y
 
-### Create repo for ACM
+### Create Repository for ACM
 
-- Need a compatible repo created and cloned in your environment 
-  + [GCP docs here](https://cloud.google.com/anthos-config-management/docs/how-to/installing#git-creds-secret)
-- Use the 
+- Need [a compatible Git repository] (https://cloud.google.com/anthos-config-management/docs/how-to/installing#git-creds-secret) created and cloned in your environment 
 
-### Deploy ACM Operator/Setup Repo for Cluster
+### Deploy ACM Operator/Setup Repository for Cluster
 
-* If want a new repo created, add the -c option in from of the repo
-```bash
-bash crd-setup-helper.sh install
-bash crd-setup-helper.sh init-repo </path/to/repo>
-
+* If want a new repository created, add the -c option in front of the repository path.
 ```
-
+crd-setup-helper.sh install
+crd-setup-helper.sh init-repo </path/to/repo>
+```
 * Optional create a Cloud Source Repository (if don't have your own repository)
-```bash
-bash crd-setup-helper.sh init-repo -c </path/to/repo>
+```
+crd-setup-helper.sh init-repo -c </path/to/repo>
 ```
 
 * Complete Setup (SSH Keys)
 
 Follow instructions of some environment specifics
  
-
-
 ### Verify Operator
 
-```bash
-bash crd-setup-helper.sh status
- 
-kubectl logs -n kube-system \
-  $(kubectl get pod -n kube-system --selector="k8s-app=config-management-operator" --output jsonpath='{.items[0].metadata.name}')
-kubectl logs -n config-management-system \
-  $(kubectl get pod -n config-management-system --selector="app=git-importer" --output jsonpath='{.items[0].metadata.name}')  --all-containers
-
 ```
+crd-setup-helper.sh status 
 
-```bash
+kubectl logs -n kube-system -l 'k8s-app=config-management-operator'
+kubectl logs -n config-management-system -l 'app=git-importer' --all-containers
+```
+Example Output:
+```
 config-management-crds: config-management-crds(status): 8
 OK
 config-management-operator: config-management-operator(status): 1
@@ -179,11 +143,10 @@ https://cloud.google.com/anthos-config-management/docs/how-to/installing#configu
 Verify ACM Operator - https://cloud.google.com/anthos-config-management/docs/how-to/installing#verify
 
 
-```bash
-kubectl get ns
-
 ```
-
+kubectl get ns
+```
+Example Output:
 ```bash
 NAME                       STATUS   AGE
 appconfigmgrv2-system      Active   49s
@@ -197,3 +160,15 @@ kube-system                Active   23m
 Congratulations you can now use that.  We have some demos to illustrate the ability. 
  
 see [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
+
+
+## Troubleshooting
+
+### Git sync fails 'with unexpected error syncing repo: command timed out: signal: killed: "Cloning into '/repo'..."'
+
+Cloning from a Cloud Source Repository requires internet egress, either an external IP or Cloud NAT and doesn't work only with "Google Private Access".  A solution for this is to use [Cloud NAT] (https://cloud.google.com/nat/docs/using-nat).
+
+
+
+
+

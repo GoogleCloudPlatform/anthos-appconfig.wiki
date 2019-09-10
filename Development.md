@@ -74,7 +74,7 @@ gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
 
 ## Build Information
 
-https://pantheon.corp.google.com/storage/browser/anthos-appconfig_build_reports/build_test
+https://console.cloud.google.com/storage/browser/anthos-appconfig_build_reports/build_test
 
 * Folders
   - Build/(success or fail)/date-sha1
