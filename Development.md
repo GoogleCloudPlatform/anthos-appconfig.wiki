@@ -20,7 +20,7 @@ PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BUILDER_VERSION=v2.0.1"
 PARM_SUBS="${PARM_SUBS},_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=BRANCH_VERSION"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.1"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.2"
 gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  \
    builder/appconfig-crd  --project anthos-appconfig --async \
    --substitutions="${PARM_SUBS}"
@@ -31,7 +31,7 @@ gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  \
 
 PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BUILDER_VERSION=v2.0.1"
-PARM_SUBS="${PARM_SUBS},_BRANCH_NAME=bcicen-uc-secrets-vault-134955364-webhook3"
+PARM_SUBS="${PARM_SUBS},_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=BRANCH_MANUAL"
 PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=NOTUSED"
 gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  --machine-type=n1-highcpu-8 \
@@ -45,9 +45,9 @@ PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_STEPS_X="
 PARM_SUBS="${PARM_SUBS},_REF_PATH=SHA_MANUAL_RELEASE"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.1"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.2"
 #PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=$(git rev-parse --verify HEAD)"
-PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=34adf837e2639a094e8b8b1914c950b3b8e47c39"
+PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=5f0baa30a300dd158265ff5484c3850c6d981eb8"
 gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
    tests/setup/jobtemp  --project anthos-appconfig --async  \
    --substitutions="${PARM_SUBS}"
@@ -55,14 +55,15 @@ gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
 
 ```bash
 PARM_SUBS=''
-PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=bcicen-uc-secrets-vault-134955364-webhook3"
+PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=secrets-variations-139416621-a"
 PARM_SUBS="${PARM_SUBS},_STEPS_X=''"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=BRANCH_MANUAL"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=b-bcicen-uc-secrets-vault-134955364-webhook3"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=b-secrets-variations-139416621-a"
 #PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=$(git rev-parse --verify HEAD)"
 PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=DONOTUSETHISPLEASE"
+PARM_SUBS="${PARM_SUBS},_GS_PROJECT_ID=anthos-appconfig"
 gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
-   tests/setup/jobtemp  --project anthos-appconfig --async --machine-type=n1-highcpu-8  \
+   tests/setup/jobtemp  --project appconfig-crd-env-bld --async --machine-type=n1-highcpu-8  \
    --substitutions="${PARM_SUBS}"
 ```
 
