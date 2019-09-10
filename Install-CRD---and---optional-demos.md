@@ -14,7 +14,7 @@
 |:---|:---|:---|
 |PROJECT_NAME|GCP Project Name|my-project-name|
 |ZONE|Zone for Cluster|us-central1-a|
-|REGION|Region for Cluster (and NAT if needed)|us-central1-a|
+|REGION|Region for Cluster |us-central1-a|
 |CLUSTER_NAME|Cluster Name|my-cluster|
 |AUTHORIZED_NETWORK|CIDR we are accessing the private master from|10.0.0.0/8|
 |RELEASE_NAME|Application Config CRD Release|v0.5.0|
@@ -120,10 +120,9 @@ Follow instructions of some environment specifics
 
 ```
 crd-setup-helper.sh status 
-kubectl logs -n kube-system \
-  $(kubectl get pod -n kube-system --selector="k8s-app=config-management-operator" --output jsonpath='{.items[0].metadata.name}')
-kubectl logs -n config-management-system \
-  $(kubectl get pod -n config-management-system --selector="app=git-importer" --output jsonpath='{.items[0].metadata.name}')  --all-containers
+
+kubectl logs -n kube-system -l 'k8s-app=config-management-operator'
+kubectl logs -n config-management-system -l 'app=git-importer' --all-containers
 ```
 Example Output:
 ```
@@ -161,3 +160,15 @@ kube-system                Active   23m
 Congratulations you can now use that.  We have some demos to illustrate the ability. 
  
 see [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
+
+
+## Troubleshooting
+
+### Git sync fails 'with unexpected error syncing repo: command timed out: signal: killed: "Cloning into '/repo'..."'
+
+Cloning from a Cloud Source Repository requires internet egress, either an external IP or Cloud NAT and doesn't work only with "Google Private Access".  A solution for this is to use [Cloud NAT] (https://cloud.google.com/nat/docs/using-nat).
+
+
+
+
+
