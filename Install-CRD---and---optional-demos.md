@@ -17,7 +17,7 @@
 |REGION|Region for Cluster (and NAT if needed)|us-central1-a|
 |CLUSTER_NAME|Cluster Name|my-cluster|
 |AUTHORIZED_NETWORK|CIDR we are accessing the private master from|10.0.0.0/8|
-|RELEASE_NAME|Application Config CRD Release|v0.4.0|
+|RELEASE_NAME|Application Config CRD Release|v0.5.0|
 
 
 <Bold>Make sure you enable billing in your project</Bold>
