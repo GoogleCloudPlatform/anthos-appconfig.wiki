@@ -27,8 +27,8 @@ spec:
   - name: orders-api
     ...
     allowedClients:
-    - name: orders-app          # Allow clients from the same namespace with label=orders-app
-    - name: etl/orders-importer # Allow clients from namespace=etl & label=orders-importer
+    - name: orders-app          # Allow clients from the same namespace with label app=orders-app
+    - name: etl/orders-importer # Allow clients from namespace=etl and label app=orders-importer
     ...
 ```
 
@@ -192,7 +192,7 @@ The following types are currently supported (to-be configurable):
 ```yaml
 spec:
   allowedEgress:
-  - type: http
+  - type: https
     hosts:
     - api.github.com
     - "*.googleapis.com"
