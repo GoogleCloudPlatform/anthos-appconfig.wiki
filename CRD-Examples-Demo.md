@@ -73,7 +73,7 @@ Driver will pass in the URL the sequence of gets, call1, call2, call3, etc
 
 User setup of the tests.  **IMPORTANT**
 
-In order to simulate, the app team being responsible for deployments using whatever tools and process, the deployments of the apps are done using kubectl and the use case apps are in the folder use-cases/${use case namespace}/deploy-apps.yaml (you can do this before looking at each use case)
+In order to simulate, the app team being responsible for deployments using whatever tools and process, the deployments of the apps are done using kubectl and the use case apps are in the folder examples/use-cases/${use case namespace}/deploy-apps.yaml (you can do this before looking at each use case)
 
 
 ## Use Cases Detail
