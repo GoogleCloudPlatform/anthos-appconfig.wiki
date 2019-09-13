@@ -8,24 +8,25 @@ gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cas
 
 Note:  You may get HTTP - 503 - no healthy upstream while istio proxies get updated as pods start up
 
-
+```
 Dev Service -> All
 Svc 1 -> Svc 2
 Svc 2 -> Svc 1, Svc 3, Svc 4, Pubsub
 Svc 3 -> No One
 Svc 4 -> Svc 2, Svc 3
 External Access via NAT (open)
+```
 
 ## Svc 2 -> Svc 3 - Should Work
 ```bash
 curl "http://${INGRESS_ISTIO_HOST}/testcallseq?call1=http://app-allowed-istio-appconfigv2-service-sm-2.uc-allowed-services-istio/testcallseq&call2=http://app-allowed-istio-appconfigv2-service-sm-3/testcallseq"
 ```
-<pre>
+```
 Response (success)
 host:hello-app-drv-py-1-64d47f558f-9bnh6
 host:appconfigv2-service-sm-2-5b6d96f659-m28pd
 host:appconfigv2-service-sm-3-679bd586dc-txrmw
-</pre>
+```
 
 ## Svc 1 -> Svc 3 - Should Not Work
 ```bash
