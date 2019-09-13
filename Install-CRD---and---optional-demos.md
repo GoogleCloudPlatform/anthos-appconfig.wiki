@@ -40,6 +40,7 @@ gcloud beta container clusters create "${CLUSTER_NAME}" \
   --project "${PROJECT_NAME}" \
   --disk-size "500" \
   --disk-type "pd-standard" \
+  --cluster-version 1.13.9-gke.3 \
   --enable-autorepair \
   --enable-cloud-logging \
   --enable-cloud-monitoring \
