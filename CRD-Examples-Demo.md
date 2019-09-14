@@ -1,8 +1,5 @@
 # CRD Examples-Demo
 
-
-| Source code for these examples lives in public docker contaienr, if there is any need the examples will be inluded|
-|:--|
 ## Prerequisite (Vault)
 
 + Need to have vault setup and access
