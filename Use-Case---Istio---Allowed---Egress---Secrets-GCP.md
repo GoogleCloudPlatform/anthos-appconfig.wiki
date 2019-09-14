@@ -56,7 +56,7 @@ Traceback (most recent call last):
 
 
 
-### Svc 2 -> Svc 3 -> Outbound Should Fail except googleapis.com
+### Svc 2 -> Svc 3 -> Outbound Should Work
 ```bash
 curl "http://${INGRESS_ISTIO_HOST}/testcallseq?call1=http://app-secrets-istio-appconfigv2-service-sm-2.uc-secrets-istio/testcallseq&call2=http://app-secrets-istio-appconfigv2-service-sm-3/testcallseq&call3=http://app-secrets-istio-appconfigv2-service-pubsub?gcpProjectID=${PROJECT_NAME}&topic=appconfigcrd-demo-topic2&message=hello1"
 ```
