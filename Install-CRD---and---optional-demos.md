@@ -160,7 +160,7 @@ kube-system                Active   23m
 ```
 Congratulations you can now use that.  We have some demos to illustrate the ability. 
  
-see [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
+## Next Step [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
 
 
 ## Troubleshooting
