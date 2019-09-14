@@ -58,14 +58,14 @@ host:hello-app-sm-py-1-669578dd95-pqpnc
 Publish Success: 608858688012712
 ```
 
+```
 gcloud pubsub subscriptions pull --auto-ack  appconfigcrd-demo-topic1 --project $PROJECT_NAME
-
-──┬─────────────────┬────────────┐
+┌────────┬─────────────────┬────────────┐
 │  DATA  │    MESSAGE_ID   │ ATTRIBUTES │
 ├────────┼─────────────────┼────────────┤
-│ hello1 │ <Message Id │            │
+│ hello1 │ <Message Id     │            │
 └────────┴─────────────────┴────────────┘
-
+```
 
 ### Try different topic (2)
 
