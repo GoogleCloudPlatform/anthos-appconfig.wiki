@@ -488,3 +488,6 @@ spec:
         version: v1.0.0
   ...
 ```
+
+
+## Next Step [Install CRD](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/Install-CRD---and---optional-demos)
