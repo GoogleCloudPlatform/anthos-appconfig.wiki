@@ -489,5 +489,76 @@ spec:
   ...
 ```
 
-
 ## Next Step [Install CRD](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/Install-CRD---and---optional-demos)
+
+# 6. HTTP/HTTPS Ingress
+
+The field `.services[].ingress` can be used to allow http/https traffic to a service.
+
+## Routing Rules
+
+### Catch-All (Empty)
+
+An empty ingress config is a catch-all.
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+spec:
+  services:
+   - name: service-a
+     ingress: {}
+```
+
+### Host and/or Path
+
+Host and/or path rules can be added. Note: `.path` is a regex.
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+spec:
+  services:
+  - name: service-a
+    ingress:
+      path: "/service-a/.*"
+      host: example.com
+```
+
+## HTTPS
+
+Certificates can be added via the top level `.ingress` field in the spec. The certificate is referenced via a kubernetes secret that must be in the same namespace as the app config.
+
+```sh
+# Create a cert for example.com.
+openssl genrsa -out ingress.key 2048
+openssl req -new -key ingress.key -out ingress.csr \
+  -subj "/CN=example.com"
+openssl x509 -req -days 365 -in ingress.csr -signkey ingress.key \
+  -out ingress.crt
+
+# Create kubernetes secret from cert.
+kubectl create secret tls my-example-com-cert --namespace my-namespace \
+  --cert ingress.crt --key ingress.key
+```
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+metadata:
+  name: my-app-config
+  namespace: my-namespace
+spec:
+  ingress:
+    tls:
+      certSecrets:
+      - my-example-com-cert
+  services:
+  - name: service-a
+    ingress:
+      path: "/service-a/.*"
+      host: example.com
+  ...
+```
+
+
