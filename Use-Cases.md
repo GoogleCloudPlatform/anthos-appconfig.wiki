@@ -506,8 +506,9 @@ apiVersion: appconfigmgr.cft.dev/v1alpha1
 kind: AppEnvConfigTemplateV2
 spec:
   services:
-   - name: service-a
-     ingress: {}
+  - name: service-a
+    ingress: {}
+  ...
 ```
 
 ### Host and/or Path
@@ -523,6 +524,7 @@ spec:
     ingress:
       path: "/service-a/.*"
       host: example.com
+  ...
 ```
 
 ## HTTPS
