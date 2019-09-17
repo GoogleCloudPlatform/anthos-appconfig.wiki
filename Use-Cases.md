@@ -563,4 +563,16 @@ spec:
   ...
 ```
 
+## Call the Ingress
 
+To call the ingress we must first get the IP address:
+
+```sh
+kubectl get ingress -n my-namespace
+```
+
+Then we can curl the endpoint:
+
+```sh
+curl https://$MY_IP/service-a/ -k -H 'Host: example.com'
+```
