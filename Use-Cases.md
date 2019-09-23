@@ -493,7 +493,7 @@ spec:
 
 # 6. HTTP/HTTPS Ingress
 
-The field `.services[].ingress` can be used to allow http/https traffic to a service.
+The field `.services[].ingress` can be used to allow http/https traffic to a service from outside of the cluster. Path and host based rules can be used. This currently is implemented through the creation of an ingress resource. This requires that an ingress controller is installed (the default on GKE).
 
 ## Routing Rules
 
