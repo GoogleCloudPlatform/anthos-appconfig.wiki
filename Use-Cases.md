@@ -124,7 +124,7 @@ spec:
 
 # 2. JWT Authentication (istio only)
 
-Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` JWT sources are supported:
+The field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Istio will validate tokens before they reach your application allowing your application to trust the token claims. Currently `firebase` and `google` JWT issuers are supported.
 
 ### Firebase
 
@@ -179,7 +179,7 @@ spec:
 
 # 3. Egress Restrictions (istio only)
 
-Field `.allowedEgress` can be used to control outbound connections that services can make. This functionality is provided by istio service entries.
+The field `.allowedEgress` can be used to control outbound connections that services can make. Many types of attacks can be avoided by applying the principle of least-privilege outbound access. This functionality is provided by istio service entries.
 
 The following types are currently supported (to-be configurable):
 
@@ -397,7 +397,7 @@ vault write ${GCP_VAULT_PREFIX}/roleset/${VAULT_ROLE_NAME} \
 
 # 5. Service Account Injection
 
-The field `.services[].serviceAccount` can be used to assign a service account to pods on creation. The controller enforces service account assignment via a mutating webhook that acts at the pod level.
+The field `.services[].serviceAccount` can be used to assign a service account to pods on creation. The controller enforces service account assignment via a mutating webhook that acts at the pod level. This means that deployments that specify their service account will be overriden.
 
 ### Workload Identity (GCP Access)
 
@@ -493,7 +493,7 @@ spec:
 
 # 6. HTTP/HTTPS Ingress
 
-The field `.services[].ingress` can be used to allow http/https traffic to a service from outside of the cluster. Path and host based rules can be used. This currently is implemented through the creation of an ingress resource. This requires that an ingress controller is installed (the default on GKE).
+The field `.services[].ingress` can be used to allow L7 (http/https) traffic to a service from outside of the cluster. Path and host based rules can be used. This currently is implemented through the creation of an ingress resource. This requires that an ingress controller is installed (the default on GKE). If at least one service has a `.services[].ingress` field defined, an ingress resource will be created.
 
 ## Routing Rules
 
@@ -529,7 +529,7 @@ spec:
 
 ## HTTPS
 
-Certificates can be added via the top level `.ingress` field in the spec. The certificate is referenced via a kubernetes secret that must be in the same namespace as the app config.
+Certificates can be added via the top level `.ingress` field in the spec. The certificate is referenced via a kubernetes secret that must be in the same namespace as the app config. If no tls certificates are specified the service will be available via `http` only.
 
 ```sh
 # Create a cert for example.com.
