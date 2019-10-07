@@ -124,7 +124,7 @@ spec:
 
 # 2. JWT Authentication (istio only)
 
-Field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Currently `firebase` and `google` JWT sources are supported:
+The field `.auth.jwt` can be used to configure JWT ingress authentication. This functionality is provided by istio policies. Istio will validate tokens before they reach your application allowing your application to trust the token claims. Currently `firebase` and `google` JWT issuers are supported.
 
 ### Firebase
 
@@ -179,7 +179,7 @@ spec:
 
 # 3. Egress Restrictions (istio only)
 
-Field `.allowedEgress` can be used to control outbound connections that services can make. This functionality is provided by istio service entries.
+The field `.allowedEgress` can be used to control outbound connections that services can make. Many types of attacks can be avoided by applying the principle of least-privilege outbound access. This functionality is provided by istio service entries.
 
 The following types are currently supported (to-be configurable):
 
@@ -397,7 +397,7 @@ vault write ${GCP_VAULT_PREFIX}/roleset/${VAULT_ROLE_NAME} \
 
 # 5. Service Account Injection
 
-The field `.services[].serviceAccount` can be used to assign a service account to pods on creation. The controller enforces service account assignment via a mutating webhook that acts at the pod level.
+The field `.services[].serviceAccount` can be used to assign a service account to pods on creation. The controller enforces service account assignment via a mutating webhook that acts at the pod level. This means that deployments that specify their service account will be overriden.
 
 ### Workload Identity (GCP Access)
 
@@ -487,4 +487,92 @@ spec:
         app: my-pubsub-app
         version: v1.0.0
   ...
+```
+
+## Next Step [Install CRD](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/Install-CRD---and---optional-demos)
+
+# 6. HTTP/HTTPS Ingress
+
+The field `.services[].ingress` can be used to allow L7 (http/https) traffic to a service from outside of the cluster. Path and host based rules can be used. This currently is implemented through the creation of an ingress resource. This requires that an ingress controller is installed (the default on GKE). If at least one service has a `.services[].ingress` field defined, an ingress resource will be created.
+
+## Routing Rules
+
+### Catch-All (Empty)
+
+An empty ingress config is a catch-all.
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+spec:
+  services:
+  - name: service-a
+    ingress: {}
+  ...
+```
+
+### Host and/or Path
+
+Host and/or path rules can be added. Note: `.path` is a regex.
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+spec:
+  services:
+  - name: service-a
+    ingress:
+      path: "/service-a/.*"
+      host: example.com
+  ...
+```
+
+## HTTPS
+
+Certificates can be added via the top level `.ingress` field in the spec. The certificate is referenced via a kubernetes secret that must be in the same namespace as the app config. If no tls certificates are specified the service will be available via `http` only.
+
+```sh
+# Create a cert for example.com.
+openssl genrsa -out ingress.key 2048
+openssl req -new -key ingress.key -out ingress.csr \
+  -subj "/CN=example.com"
+openssl x509 -req -days 365 -in ingress.csr -signkey ingress.key \
+  -out ingress.crt
+
+# Create kubernetes secret from cert.
+kubectl create secret tls my-example-com-cert --namespace my-namespace \
+  --cert ingress.crt --key ingress.key
+```
+
+```yaml
+apiVersion: appconfigmgr.cft.dev/v1alpha1
+kind: AppEnvConfigTemplateV2
+metadata:
+  name: my-app-config
+  namespace: my-namespace
+spec:
+  ingress:
+    tls:
+      certSecrets:
+      - my-example-com-cert
+  services:
+  - name: service-a
+    ingress:
+      path: "/service-a/.*"
+      host: example.com
+  ...
+```
+
+## Call the Ingress
+
+To call the ingress we must first get the IP address:
+
+```sh
+kubectl get ingress -n my-namespace
+```
+
+Then we can curl the endpoint:
+
+```sh
+curl https://$MY_IP/service-a/ -k -H 'Host: example.com'
 ```

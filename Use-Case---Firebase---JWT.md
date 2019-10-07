@@ -8,9 +8,9 @@ Use Case - Firebase JWT Auth
 gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cases/uc-firebase/deploy-apps.yaml | kubectl apply -f -
 
 ```
-Use igcognito window
+Use igcognito window and open the URL
 ```bash
-echo "http://${INGRESS_ISTIO_HOST}/app/tasks.html" -> http://35.197.81.170/app/tasks.html
+echo "http://${INGRESS_ISTIO_HOST}/app/tasks.html" 
 
 ```
 

@@ -12,14 +12,22 @@
 
 |Environment Variable|Description|Sample Value|
 |:---|:---|:---|
-|PROJECT_NAME|GCP Project Name|my-project-name|
+|PROJECT_NAME|GCP Project Name|appcrd-demo-v61-20191006-a|
 |ZONE|Zone for Cluster|us-central1-a|
 |REGION|Region for Cluster |us-central1-a|
 |CLUSTER_NAME|Cluster Name|my-cluster|
-|AUTHORIZED_NETWORK|CIDR we are accessing the private master from|10.0.0.0/8|
-|RELEASE_NAME|Application Config CRD Release|v0.5.0|
+|AUTHORIZED_NETWORK|CIDR we are accessing the private master from|<use curl ifconfig.me as /32)|
+|RELEASE_NAME|Application Config CRD Release|v0.6.1|
 
+```bash
+export PROJECT_NAME='appcrd-demo-v61-20191006-a'
+export ZONE='us-central1-f'
+export REGION='us-central1'
+export CLUSTER_NAME='cl-demo-a'
+#export AUTHORIZED_NETWORK <per specific environment>
+export RELEASE_NAME='v0.6.1'
 
+```
 <Bold>Make sure you enable billing in your project</Bold>
 
 ### Enable Services
@@ -36,34 +44,44 @@ gcloud services enable pubsub.googleapis.com --project "$PROJECT_NAME" --quiet
 <p>
 
 ```
-gcloud beta container clusters create "${CLUSTER_NAME}" \
-  --project "${PROJECT_NAME}" \
-  --disk-size "500" \
-  --disk-type "pd-standard" \
-  --enable-autorepair \
-  --enable-cloud-logging \
-  --enable-cloud-monitoring \
-  --enable-ip-alias \
-  --enable-master-authorized-networks \
-  --enable-network-policy \
-  --enable-private-nodes \
-  --enable-stackdriver-kubernetes \
-  --image-type "COS" \
-  --machine-type "n1-standard-4" \
-  --master-ipv4-cidr "172.30.0.0/28" \
-  --metadata disable-legacy-endpoints=true \
-  --no-enable-autoupgrade \
-  --no-enable-basic-auth \
-  --no-issue-client-certificate \
-  --num-nodes "3" \
-  --network "projects/${PROJECT_NAME}/global/networks/default" \
-  --subnetwork "projects/${PROJECT_NAME}/regions/${REGION}/subnetworks/default" \
-  --zone "${ZONE}" \
-  --addons Istio \
-  --istio-config=auth=MTLS_STRICT
+     gcloud beta container clusters create "${CLUSTER_NAME}" \
+          --project "${PROJECT_NAME}" \ 
+          --disk-size "500" \
+          --disk-type "pd-standard" \
+          --enable-autorepair \
+          --enable-cloud-logging \
+          --enable-cloud-monitoring \
+          --enable-ip-alias \
+          --enable-master-authorized-networks \
+          --enable-network-policy \
+          --enable-private-nodes \
+          --enable-stackdriver-kubernetes \
+          --image-type "COS" \
+          --machine-type "n1-standard-4" \
+          --master-ipv4-cidr "172.28.0.0/28" \
+          --metadata disable-legacy-endpoints=true \
+          --no-enable-autoupgrade \
+          --no-enable-basic-auth \
+          --no-issue-client-certificate \
+          --num-nodes "3" \
+          --network "projects/$PROJECT_NAME/global/networks/default" \
+          --subnetwork "projects/$PROJECT_NAME/regions/$REGION/subnetworks/default" \
+          --identity-namespace "$PROJECT_NAME.svc.id.goog" \
+          --zone "$ZONE"
+
 ```
 </details>
 
+### Enable kubectl access
+
+Create NAT
+```bash
+
+gcloud beta compute routers create "r$REGION" --network=default --region "$REGION" --project "$PROJECT_NAME"
+gcloud beta compute routers nats create "n$REGION" --router "r$REGION" --region "$REGION" --project "$PROJECT_NAME" \
+          --auto-allocate-nat-external-ips --nat-all-subnet-ip-ranges --router-region "$REGION"
+
+```
 
 ### Enable kubectl access
 
@@ -159,7 +177,7 @@ kube-system                Active   23m
 ```
 Congratulations you can now use that.  We have some demos to illustrate the ability. 
  
-see [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
+## Next Step [Install Use Cases](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/CRD-Examples-Demo)
 
 
 ## Troubleshooting

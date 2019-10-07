@@ -7,13 +7,13 @@ gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cas
 ```
 ***NOTE** - Assume you have name the secrets consistently as in appconfig.yaml
 
-
+```
 Dev Service -> All
 Svc 1 -> Svc 2
 Svc 2 -> Svc 1, Svc 3, Svc 4, Pubsub
 Svc 3 -> No One
 Svc 4 -> Svc 2, Svc 3
-
+```
 
 External Access from Mesh Restricted
 
@@ -56,7 +56,7 @@ Traceback (most recent call last):
 
 
 
-### Svc 2 -> Svc 3 -> Outbound Should Fail except googleapis.com
+### Svc 2 -> Svc 3 -> Outbound Should Work
 ```bash
 curl "http://${INGRESS_ISTIO_HOST}/testcallseq?call1=http://app-secrets-istio-appconfigv2-service-sm-2.uc-secrets-istio/testcallseq&call2=http://app-secrets-istio-appconfigv2-service-sm-3/testcallseq&call3=http://app-secrets-istio-appconfigv2-service-pubsub?gcpProjectID=${PROJECT_NAME}&topic=appconfigcrd-demo-topic2&message=hello1"
 ```

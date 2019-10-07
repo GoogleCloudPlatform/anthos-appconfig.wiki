@@ -1,8 +1,5 @@
 # CRD Examples-Demo
 
-
-| Source code for these examples lives in public docker contaienr, if there is any need the examples will be inluded|
-|:--|
 ## Prerequisite (Vault)
 
 + Need to have vault setup and access
@@ -73,7 +70,7 @@ Driver will pass in the URL the sequence of gets, call1, call2, call3, etc
 
 User setup of the tests.  **IMPORTANT**
 
-In order to simulate, the app team being responsible for deployments using whatever tools and process, the deployments of the apps are done using kubectl and the use case apps are in the folder use-cases/${use case namespace}/deploy-apps.yaml (you can do this before looking at each use case)
+In order to simulate, the app team being responsible for deployments using whatever tools and process, the deployments of the apps are done using kubectl and the use case apps are in the folder examples/use-cases/${use case namespace}/deploy-apps.yaml (you can do this before looking at each use case)
 
 
 ## Use Cases Detail
@@ -86,7 +83,7 @@ In order to simulate, the app team being responsible for deployments using whate
 
 [Use Case - Allowed Services - k8s + Secrets (GCP Service Account)](Use-Case-k8s--Allowed-Network-Policy-Secrets-GCP)
 
-[Use Case - Allowed Services - istio +  + Secrets (GCP Service Account) + EGress (Service Entry)](Use-Case---Istio---Allowed---Egress---Secrets-GCP)
+[Use Case - Allowed Services - istio + Secrets (GCP Service Account) + EGress (Service Entry)](Use-Case---Istio---Allowed---Egress---Secrets-GCP)
 
 [Use Case - Firebase - JWT](Use-Case---Firebase---JWT)
 

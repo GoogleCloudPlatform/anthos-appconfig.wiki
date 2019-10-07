@@ -20,9 +20,10 @@ PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BUILDER_VERSION=v2.0.1"
 PARM_SUBS="${PARM_SUBS},_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_REF_PATH=BRANCH_VERSION"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.2"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.6.1"
+PARM_SUBS="${PARM_SUBS},_GS_PROJECT_ID=anthos-appconfig"
 gcloud builds submit --config=builder/appconfig-crd/cloudbuild.yaml  \
-   builder/appconfig-crd  --project anthos-appconfig --async \
+   builder/appconfig-crd  --project appconfig-crd-env-bld  --async \
    --substitutions="${PARM_SUBS}"
 ```
 
@@ -45,11 +46,12 @@ PARM_SUBS=''
 PARM_SUBS="${PARM_SUBS}_BRANCH_NAME=master"
 PARM_SUBS="${PARM_SUBS},_STEPS_X="
 PARM_SUBS="${PARM_SUBS},_REF_PATH=SHA_MANUAL_RELEASE"
-PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.4.2"
+PARM_SUBS="${PARM_SUBS},_POTENTIAL_VERSION=v0.6.1"
 #PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=$(git rev-parse --verify HEAD)"
-PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=5f0baa30a300dd158265ff5484c3850c6d981eb8"
+PARM_SUBS="${PARM_SUBS},_INPUT_SHA_LONG=6f861327203c81a7626c83f4ed398539a1121000"
+PARM_SUBS="${PARM_SUBS},_GS_PROJECT_ID=anthos-appconfig"
 gcloud builds submit --config=tests/setup/cloudbuild.yaml  \
-   tests/setup/jobtemp  --project anthos-appconfig --async  \
+   tests/setup/jobtemp  --project appconfig-crd-env-bld --async  \
    --substitutions="${PARM_SUBS}"
 ```
 

@@ -2,10 +2,10 @@ Use Case - Allowed Services (Network Policies) & Secrets Injection (Vault)
 
 + Namespace: uc-secrets-vault-k8s
 
-```text
+
 We will use pubsub topic ACL’s to demonstrate the adding the secrets to the pod via a mutating webhook. At this point, the secret is available and protected by RBAC in the Controller workspace ‘appconfigmgrv2-system’.
 Webhook copies the appropriate secret into the application namespace and adds it as a volume and as an Environment Variable (pointing to the volume mount) named GOOGLE_APPLICATION_CREDENTIALS as required by Google API’s.
-```
+
 
 ```bash
 gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cases/uc-secrets-vault-k8s/deploy-apps.yaml | kubectl apply -f -

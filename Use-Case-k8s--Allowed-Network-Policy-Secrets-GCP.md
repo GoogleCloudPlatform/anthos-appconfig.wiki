@@ -12,7 +12,7 @@ gsutil cat  gs://anthos-appconfig_public/deploy/${RELEASE_NAME}/examples/use-cas
 
 ***NOTE** - Assume you have name the secrets consistently as in appconfig.yaml
 
-
+```
 Dev Service -> All
 Svc 1 -> Svc 4, Pubsub
 Svc 2 -> Svc 1, Svc 4
@@ -20,7 +20,7 @@ Svc 3 -> No One
 Svc 4 -> Svc 2, Svc 3
 
 External Access via NAT (open)
-
+```
 
 ## Svc 2 -> Svc 1 -> Outbound (Should Work)
 ```bash
@@ -58,14 +58,14 @@ host:hello-app-sm-py-1-669578dd95-pqpnc
 Publish Success: 608858688012712
 ```
 
+```
 gcloud pubsub subscriptions pull --auto-ack  appconfigcrd-demo-topic1 --project $PROJECT_NAME
-
-──┬─────────────────┬────────────┐
+┌────────┬─────────────────┬────────────┐
 │  DATA  │    MESSAGE_ID   │ ATTRIBUTES │
 ├────────┼─────────────────┼────────────┤
-│ hello1 │ <Message Id │            │
+│ hello1 │ <Message Id     │            │
 └────────┴─────────────────┴────────────┘
-
+```
 
 ### Try different topic (2)
 
