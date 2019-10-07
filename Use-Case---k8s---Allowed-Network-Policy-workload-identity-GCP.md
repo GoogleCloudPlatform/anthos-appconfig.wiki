@@ -29,10 +29,8 @@ gcloud pubsub subscriptions pull --auto-ack  workload-identity-topic --page-size
 ```
 
 ```text
-host:hello-app-drv-py-1-5c7cdd4947-f75q9
-host:hello-app-sm-py-2-65bb79f7d5-6sxlf
-host:hello-app-sm-py-1-669578dd95-pqpnc
-Publish Success: 608858688012712
+host:hello-app-drv-py-1-677775646f-b8gm5
+Publish Success: 776104906071903
 ┌────────┬─────────────────┬────────────┐
 │  DATA  │    MESSAGE_ID   │ ATTRIBUTES │
 ├────────┼─────────────────┼────────────┤
