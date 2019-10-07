@@ -89,7 +89,7 @@ In order to simulate, the app team being responsible for deployments using whate
 
 [Use Case - Allowed Services & Secrets (GCP Service Account - k8s plugin - Vault)](Use-Case---k8s---Allowed-Network-Policy-Vault-Secrets-GCP)
 
-
+[Use Case - Allowed Services & Secret (GCP Service Account and Workload Identity)](Use-Case---k8s---Allowed-Network-Policy-workload-identity-GCP)
 
 
 
