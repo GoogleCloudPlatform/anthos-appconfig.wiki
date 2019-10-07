@@ -489,7 +489,6 @@ spec:
   ...
 ```
 
-## Next Step [Install CRD](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/Install-CRD---and---optional-demos)
 
 # 6. HTTP/HTTPS Ingress
 
@@ -576,3 +575,5 @@ Then we can curl the endpoint:
 ```sh
 curl https://$MY_IP/service-a/ -k -H 'Host: example.com'
 ```
+
+## Next Step [Install CRD](https://github.com/GoogleCloudPlatform/anthos-appconfig/wiki/Install-CRD---and---optional-demos)
